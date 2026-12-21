@@ -1,0 +1,23 @@
+{
+  "title": "Fractional Calderon Problem (Ghosh-Salo-Uhlmann 2020 and Harrach-Lin 2019) in Lean 4",
+  "upload_type": "software",
+  "description": "Standalone Mathlib-only Lean 4 (v4.36.0) end-to-end formalization of the Ghosh-Salo-Uhlmann (Analysis & PDE 2020) Fractional Calderon Problem and Harrach-Lin (SIAM J. Math. Anal. 2019) monotonicity and single-measurement Lipschitz stability for (-Delta)^s u + q u = 0 in Omega subset R^d across all dimensions d >= 1 and all fractional exponents 0 < s < 1. Proves Balakrishnan/Gagliardo equivalence, explicit fractional Poincare inequality, weak Lax-Milgram well-posedness, nonlocal Alessandrini identity, nonlocal Runge approximation density, global L^infinity and pointwise uniqueness from partial exterior measurements, two-sided monotonicity, and single-measurement Lipschitz stability, with zero sorry and strictly standard Lean axioms.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "fractional Calderon problem",
+    "fractional Laplacian",
+    "inverse problems",
+    "Ghosh-Salo-Uhlmann",
+    "Harrach-Lin",
+    "nonlocal Runge approximation"
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "0.1.0"
+}

@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Fractional Calderon Problem (Ghosh-Salo-Uhlmann 2020 and Harrach-Lin 2019)
+  description: 'Standalone Mathlib-only Lean 4 (v4.36.0) end-to-end formalization of the
+    Ghosh-Salo-Uhlmann (Analysis & PDE 2020) Fractional Calderon Problem and Harrach-Lin (SIAM
+    J. Math. Anal. 2019) monotonicity and single-measurement Lipschitz stability for the nonlocal
+    Schrodinger equation (-Delta)^s u + q u = 0 in Omega subset R^d across ALL dimensions d >= 1
+    and ALL fractional exponents 0 < s < 1 (including the half-Laplacian s = 1/2), with zero
+    sorry and zero black-box PDE assumptions. Proves exact Balakrishnan heat-semigroup and
+    Gagliardo seminorm equivalence, explicit fractional Poincare inequality, unique weak Lax-Milgram
+    well-posedness, the nonlocal Alessandrini identity, nonlocal unique continuation from exterior
+    sets via heat-semigroup / analyticity propagation, nonlocal Runge approximation density in
+    L^2(Omega), global L^infinity and pointwise uniqueness from arbitrary nonempty open exterior
+    measurement sets W_1, W_2, two-sided Harrach-Lin monotonicity inequalities, and explicit
+    single-measurement Lipschitz stability.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.FA
+  msc2020:
+  - 35R30
+  - 35R11
+  - 35J10
+sources:
+- title: The Calderon problem for the fractional Schrodinger equation
+  authors:
+  - Tuhin Ghosh
+  - Mikko Salo
+  - Gunther Uhlmann
+  type: paper
+  location: Analysis & PDE 13 (2020), no. 2, 455-475, doi:10.2140/apde.2020.13.455
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes the full end-to-end fractional Poincare inequality, well-posedness, nonlocal
+    Alessandrini identity, nonlocal Runge approximation density, and global uniqueness of bounded
+    measurable accretive potentials q (Re q >= 0 a.e.) from exterior Dirichlet-to-Neumann forms
+    on arbitrary nonempty open exterior sets W_1, W_2 for all d >= 1 and 0 < s < 1. Note that
+    accretivity Re q >= 0 is assumed directly (ensuring 0 is not a Dirichlet eigenvalue) rather
+    than treating general sign-changing potentials with the abstract spectral exclusion hypothesis.
+- title: Monotonicity-based inversion of the fractional Schrodinger equation I. Positive potentials
+  authors:
+  - Bastian Harrach
+  - Yi-Hsuan Lin
+  type: paper
+  location: SIAM Journal on Mathematical Analysis 51 (2019), no. 4, 3092-3111, doi:10.1137/18M1166298
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes the two-sided monotonicity inequalities for real nonnegative bounded measurable
+    potentials and explicit single-measurement Lipschitz stability for constant potentials c >= 0
+    from any nonzero compactly supported exterior source.
+completeness:
+  scope: complete
+  note: All 7 selected challenge theorems in Palomar/Challenge.lean and all 75 theorems in
+    FractionalCalderonGSU/FractionalCalderonGSU.lean verify with zero sorry and strictly standard
+    Lean axioms (propext, Classical.choice, Quot.sound), with zero black-box PDE hypotheses.
+    Potentials are assumed bounded measurable with Re q >= 0 a.e. on Omega (ensuring coercivity
+    of the sesquilinear form without an abstract zero-eigenvalue hypothesis).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized exact Balakrishnan heat-semigroup and Gagliardo seminorm
+      equivalence, fractional Poincare coercivity, Lax-Milgram well-posedness, nonlocal unique
+      continuation, nonlocal Runge density, GSU global uniqueness, and Harrach-Lin monotonicity
+      and single-measurement stability.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is
+    checked by the Lean 4 kernel using strictly standard axioms.
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. Palomar.Challenge states all
+    7 theorems directly in the standard variational formulation on spatial L^2(R^d) via Mathlib's
+    unitary Plancherel transform Lp.fourierTransform_li.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and all audited
+    declarations strictly within {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: FractionalCalderonGSUChallenge
+  statements:
+  - source: Explicit fractional Poincare inequality on Htilde^s(Omega) for all d >= 1, 0 < s < 1
+    lean: FractionalCalderonGSUChallenge.fractional_poincare_inequality
+    module: Palomar.Solution
+    status: proved
+    note: Bridges variational spatial L^2 formulation to FractionalCalderonGSU.fractional_poincare_on_Htilde.
+  - source: Unique Lax-Milgram weak well-posedness of (-Delta)^s u + q u = 0 in Omega
+    lean: FractionalCalderonGSUChallenge.fractional_dirichlet_wellposed
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to FractionalCalderonGSU.fractional_dirichlet_wellposed and poissonSol_unique.
+  - source: Ghosh-Salo-Uhlmann (2020) nonlocal Runge approximation density in L^2(Omega)
+    lean: FractionalCalderonGSUChallenge.nonlocal_runge_approximation_density
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to FractionalCalderonGSU.nonlocal_runge_approximation_density via linearity of the Poisson map.
+  - source: Ghosh-Salo-Uhlmann (2020) global L^infinity uniqueness from partial exterior DtN forms
+    lean: FractionalCalderonGSUChallenge.fractional_calderon_gsu_global_uniqueness
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to FractionalCalderonGSU.fractional_calderon_gsu_global_uniqueness.
+  - source: Pointwise global uniqueness for continuous potentials q_1, q_2 on open Omega
+    lean: FractionalCalderonGSUChallenge.fractional_calderon_gsu_pointwise_uniqueness
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to FractionalCalderonGSU.fractional_calderon_gsu_pointwise_uniqueness.
+  - source: Harrach-Lin (2019) two-sided monotonicity inequalities for real nonnegative potentials
+    lean: FractionalCalderonGSUChallenge.fractional_calderon_monotonicity
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to FractionalCalderonGSU.fractional_calderon_monotonicity.
+  - source: Harrach-Lin (2019) explicit single-measurement Lipschitz stability
+    lean: FractionalCalderonGSUChallenge.fractional_calderon_single_measurement_stability
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to FractionalCalderonGSU.fractional_calderon_single_measurement_stability.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0).
+related_formalizations: []

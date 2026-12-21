@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "FractionalCalderonGSUChallenge.fractional_poincare_inequality",
+    "FractionalCalderonGSUChallenge.fractional_dirichlet_wellposed",
+    "FractionalCalderonGSUChallenge.nonlocal_runge_approximation_density",
+    "FractionalCalderonGSUChallenge.fractional_calderon_gsu_global_uniqueness",
+    "FractionalCalderonGSUChallenge.fractional_calderon_gsu_pointwise_uniqueness",
+    "FractionalCalderonGSUChallenge.fractional_calderon_monotonicity",
+    "FractionalCalderonGSUChallenge.fractional_calderon_single_measurement_stability"
+  ],
+  "definition_names": [
+    "FractionalCalderonGSUChallenge.fractionalLaplacianConst",
+    "FractionalCalderonGSUChallenge.fractionalPoincareConst",
+    "FractionalCalderonGSUChallenge.IsHs",
+    "FractionalCalderonGSUChallenge.IsHtilde",
+    "FractionalCalderonGSUChallenge.fracSesqForm",
+    "FractionalCalderonGSUChallenge.IsWeakFracSol"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

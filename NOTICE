@@ -1,0 +1,6 @@
+FractionalCalderonGSU (standalone package)
+Copyright 2026 Skyler Niedzielski (GitHub: ChironTheCentaur)
+
+All original Lean 4 files, scripts, and metadata in this repository are licensed under
+the Apache License, Version 2.0 (see LICENSE).
+Mathlib and the Lean toolchain packages are fetched at build time and are not included.
