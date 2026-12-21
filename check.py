@@ -57,5 +57,7 @@ ok &= a_ok
 res["verdict"] = "PASS" if ok else "FAIL"
 res["manifest_sha256"] = hashlib.sha256(open("MANIFEST.sha256", "rb").read()).hexdigest()
 print(json.dumps({k: v["ok"] for k, v in res["steps"].items()}, indent=1))
+if not ok:
+    print(json.dumps(res["steps"], indent=1))
 print("VERDICT", res["verdict"], "manifest", res["manifest_sha256"][:12])
 sys.exit(0 if ok else 1)

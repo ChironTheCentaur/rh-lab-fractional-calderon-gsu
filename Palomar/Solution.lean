@@ -96,6 +96,7 @@ private lemma exists_hsToL2_eq (d : ℕ) (s : ℝ) {u : Lp ℂ 2 (volume : Measu
         ‖(uhat : Rd d → ℂ) ξ‖ ^ 2 + (2 * Real.pi * ‖ξ‖) ^ (2 * s) * ‖(uhat : Rd d → ℂ) ξ‖ ^ 2) volume :=
       hl2.add hu
     refine hsum.congr (Eventually.of_forall fun ξ => ?_)
+    dsimp only
     unfold FractionalCalderonGSU.hsWeight
     rw [smul_eq_mul]; ring
   have hmem : MemLp (uhat : Rd d → ℂ) 2 (FractionalCalderonGSU.hsMeasure d s) := by
@@ -253,10 +254,21 @@ private lemma schwartzToHs_smul (d : ℕ) {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
     with x hc h1 hs
   rw [hc, hs, Pi.smul_apply, h1]; rfl
 
+private lemma l2_norm_sq_eq_integral {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    (f : Lp ℂ 2 μ) : ‖f‖ ^ 2 = ∫ x, ‖(f : α → ℂ) x‖ ^ 2 ∂μ := by
+  have hre : ‖f‖ ^ 2 = (inner ℂ f f).re := by
+    rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+    simp only [RCLike.ofReal_eq_complex_ofReal, ← Complex.ofReal_pow, Complex.ofReal_re]
+  rw [hre, L2.inner_def, ← Complex.reCLM_apply,
+    ← ContinuousLinearMap.integral_comp_comm Complex.reCLM (L2.integrable_inner f f)]
+  congr 1; funext x
+  rw [Complex.reCLM_apply, inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+  simp only [RCLike.ofReal_eq_complex_ofReal, ← Complex.ofReal_pow, Complex.ofReal_re]
+
 private lemma integral_restrict_norm_sq_eq (d : ℕ) (Ω : Set (Rd d))
     (u : Lp ℂ 2 (volume : Measure (Rd d))) :
     ‖FractionalCalderonGSU.lpRestrict d Ω u‖ ^ 2 = ∫ x in Ω, ‖(u : Rd d → ℂ) x‖ ^ 2 := by
-  rw [FractionalCalderonGSU.l2_norm_sq_eq_integral]
+  rw [l2_norm_sq_eq_integral]
   refine integral_congr_ae ?_
   filter_upwards [FractionalCalderonGSU.lpRestrict_coeFn d Ω u] with x hx
   rw [hx]
@@ -349,7 +361,7 @@ theorem nonlocal_runge_approximation_density (d : ℕ) (hd : 1 ≤ d) {s R : ℝ
       have hsupp_sub : Function.support ((φ₁ + φ₂ : 𝓢(Rd d, ℂ)) : Rd d → ℂ) ⊆
           Function.support (φ₁ : Rd d → ℂ) ∪ Function.support (φ₂ : Rd d → ℂ) := by
         intro x hx
-        simp only [Function.mem_support, ne_eq, SchwartzMap.add_apply, mem_union] at hx ⊢
+        simp only [Function.mem_support, ne_eq, add_apply, mem_union] at hx ⊢
         by_contra h
         push Not at h
         exact hx (by rw [h.1, h.2, add_zero])
@@ -358,7 +370,7 @@ theorem nonlocal_runge_approximation_density (d : ℕ) (hd : 1 ≤ d) {s R : ℝ
         calc tsupport ((φ₁ + φ₂ : 𝓢(Rd d, ℂ)) : Rd d → ℂ)
             ⊆ closure (Function.support (φ₁ : Rd d → ℂ) ∪ Function.support (φ₂ : Rd d → ℂ)) :=
               closure_mono hsupp_sub
-          _ = tsupport (φ₁ : Rd d → ℂ) ∪ tsupport (φ₂ : Rd d → ℂ) := closure_union _ _
+          _ = tsupport (φ₁ : Rd d → ℂ) ∪ tsupport (φ₂ : Rd d → ℂ) := closure_union
       have hc12 : HasCompactSupport ((φ₁ + φ₂ : 𝓢(Rd d, ℂ)) : Rd d → ℂ) :=
         (hc₁.isCompact.union hc₂.isCompact).of_isClosed_subset (isClosed_tsupport _) htsupp
       refine ⟨φ₁ + φ₂, hc12, htsupp.trans (union_subset hw₁ hw₂), ?_⟩
@@ -367,7 +379,7 @@ theorem nonlocal_runge_approximation_density (d : ℕ) (hd : 1 ≤ d) {s R : ℝ
       have hsupp_sub : Function.support ((c • φ : 𝓢(Rd d, ℂ)) : Rd d → ℂ) ⊆
           Function.support (φ : Rd d → ℂ) := by
         intro x hx
-        simp only [Function.mem_support, ne_eq, SchwartzMap.smul_apply, smul_eq_mul] at hx ⊢
+        simp only [Function.mem_support, ne_eq, smul_apply, smul_eq_mul] at hx ⊢
         exact right_ne_zero_of_mul hx
       have htsupp : tsupport ((c • φ : 𝓢(Rd d, ℂ)) : Rd d → ℂ) ⊆ tsupport (φ : Rd d → ℂ) :=
         closure_mono hsupp_sub
@@ -387,7 +399,7 @@ theorem nonlocal_runge_approximation_density (d : ℕ) (hd : 1 ≤ d) {s R : ℝ
       sq_lt_sq' (by linarith [norm_nonneg (FractionalCalderonGSU.lpRestrict d Ω (FractionalCalderonGSU.hsToL2 d s U) - f)]) hnorm_lt
     have hint_eq : (∫ x in Ω, ‖(FractionalCalderonGSU.hsToL2 d s U : Rd d → ℂ) x - (f : Rd d → ℂ) x‖ ^ 2) =
         ‖FractionalCalderonGSU.lpRestrict d Ω (FractionalCalderonGSU.hsToL2 d s U) - f‖ ^ 2 := by
-      rw [FractionalCalderonGSU.l2_norm_sq_eq_integral]
+      rw [l2_norm_sq_eq_integral]
       refine integral_congr_ae ?_
       filter_upwards [Lp.coeFn_sub (FractionalCalderonGSU.lpRestrict d Ω (FractionalCalderonGSU.hsToL2 d s U)) f,
         FractionalCalderonGSU.lpRestrict_coeFn d Ω (FractionalCalderonGSU.hsToL2 d s U)] with x hsub hres
