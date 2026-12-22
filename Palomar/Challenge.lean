@@ -12,20 +12,32 @@ public import Mathlib
 
 Self-contained variational formulation on spatial `L²(ℝᵈ)` using Mathlib's unitary Plancherel
 transform `Lp.fourierTransformₗᵢ`, covering ALL dimensions `d ≥ 1` and ALL fractional exponents
-`0 < s < 1`:
+`0 < s < 1`.
 
-1. `fractional_poincare_inequality`: explicit fractional Poincaré inequality on `H̃^s(Ω)`.
+**Test-space convention:** `IsHtilde d s Ω u` defines `H̃^s_ae(Ω) = {u ∈ H^s(ℝᵈ) : u = 0 a.e. on Ωᶜ}`.
+On bounded Lipschitz (or smooth) open domains `Ω`, this space coincides with the `H^s(ℝᵈ)` closure
+of `C_c^∞(Ω)` used in Ghosh–Salo–Uhlmann (*Analysis & PDE* 2020) and Harrach–Lin (*SIAM J. Math.
+Anal.* 2019); on irregular domains with measure-zero interior slits (when `s > 1/2`), the
+a.e.-vanishing space can be strictly larger.
+
+1. `fractional_poincare_inequality`: explicit fractional Poincaré inequality on `H̃^s_ae(Ω)` for
+   measurable `Ω ⊆ closedBall 0 R`.
 2. `fractional_dirichlet_wellposed`: unique existence of weak solutions `u ∈ H^s(ℝᵈ)` to
-   `(-Δ)^s u + q u = 0` in `Ω` with exterior value `g ∈ H^s(ℝᵈ)`.
+   `(-Δ)^s u + q u = 0` in measurable `Ω ⊆ closedBall 0 R` with exterior value `g ∈ H^s(ℝᵈ)`.
 3. `nonlocal_runge_approximation_density`: Ghosh–Salo–Uhlmann (*Analysis & PDE* 2020) nonlocal
-   Runge approximation density in `L²(Ω)` from arbitrary exterior open sets `W ⊆ (closedBall 0 R)ᶜ`.
+   Runge approximation density in `L²(Ω)` from nonempty open exterior sets `W ⊆ (closedBall 0 R)ᶜ`
+   lying outside the enclosing ball `closedBall 0 R ⊇ Ω`.
 4. `fractional_calderon_gsu_global_uniqueness`: Ghosh–Salo–Uhlmann (*Analysis & PDE* 2020) global
-   `L^∞` uniqueness from exterior Dirichlet-to-Neumann forms on arbitrary open sets
-   `W₁, W₂ ⊆ (closedBall 0 R)ᶜ`.
+   `L^∞` uniqueness from exterior Dirichlet-to-Neumann forms on nonempty open sets
+   `W₁, W₂ ⊆ (closedBall 0 R)ᶜ` outside the enclosing ball `closedBall 0 R ⊇ Ω`.
 5. `fractional_calderon_gsu_pointwise_uniqueness`: pointwise uniqueness for continuous potentials.
-6. `fractional_calderon_monotonicity`: Harrach–Lin (2019) two-sided monotonicity inequalities.
-7. `fractional_calderon_single_measurement_stability`: Harrach–Lin (2019) explicit
-   single-measurement Lipschitz stability for nonnegative constant potentials.
+6. `fractional_calderon_monotonicity`: Harrach–Lin (2019) two-sided monotonicity inequalities on
+   measurable `Ω ⊆ closedBall 0 R`.
+7. `fractional_calderon_single_measurement_stability`: specialization of the Harrach–Lin (2019)
+   monotonicity inequalities to two nonnegative constant potentials `c₁, c₂ ≥ 0`, giving explicit
+   pair-dependent single-measurement Lipschitz stability from any nonzero smooth compactly
+   supported (Schwartz) exterior source `φ ∈ 𝓢(ℝᵈ, ℂ)` supported in `closedBall b r` with
+   `R + r < ‖b‖`.
 -/
 
 @[expose] public section
@@ -56,7 +68,8 @@ def IsHs (d : ℕ) (s : ℝ) (u : Lp ℂ 2 (volume : Measure (Rd d))) : Prop :=
       (2 * Real.pi * ‖ξ‖) ^ (2 * s) * ‖(Lp.fourierTransformₗᵢ (Rd d) ℂ u : Rd d → ℂ) ξ‖ ^ 2)
     volume
 
-/-- `u ∈ H̃^s(Ω)`: `u ∈ H^s(ℝᵈ)` and `u = 0` a.e. on `Ωᶜ`. -/
+/-- `u ∈ H̃^s_ae(Ω)`: `u ∈ H^s(ℝᵈ)` and `u = 0` a.e. on `Ωᶜ`. Coincides with the `H^s(ℝᵈ)`
+closure of `C_c^∞(Ω)` on bounded Lipschitz open domains `Ω`. -/
 def IsHtilde (d : ℕ) (s : ℝ) (Ω : Set (Rd d)) (u : Lp ℂ 2 (volume : Measure (Rd d))) : Prop :=
   IsHs d s u ∧ (u : Rd d → ℂ) =ᵐ[volume.restrict Ωᶜ] 0
 
@@ -71,18 +84,18 @@ noncomputable def fracSesqForm (d : ℕ) (s : ℝ) (Ω : Set (Rd d)) (q : Rd d �
     (∫ x in Ω, q x * (u : Rd d → ℂ) x * starRingEnd ℂ ((v : Rd d → ℂ) x))
 
 /-- `u ∈ H^s(ℝᵈ)` is a weak solution to `(-Δ)^s u + q u = 0` in `Ω` with exterior datum `g`
-iff `u - g ∈ H̃^s(Ω)` and `B_q(u, w) = 0` for all `w ∈ H̃^s(Ω)`. -/
+iff `u - g ∈ H̃^s_ae(Ω)` and `B_q(u, w) = 0` for all `w ∈ H̃^s_ae(Ω)`. -/
 def IsWeakFracSol (d : ℕ) (s : ℝ) (Ω : Set (Rd d)) (q : Rd d → ℂ)
     (g u : Lp ℂ 2 (volume : Measure (Rd d))) : Prop :=
   IsHs d s u ∧ IsHtilde d s Ω (u - g) ∧
     ∀ w : Lp ℂ 2 (volume : Measure (Rd d)), IsHtilde d s Ω w → fracSesqForm d s Ω q u w = 0
 
 /-- **Explicit Fractional Poincaré Inequality (`∀ d ≥ 1`, `∀ 0 < s < 1`):**
-for `Ω ⊆ closedBall 0 R` and `u ∈ H̃^s(Ω)`,
+for measurable `Ω ⊆ closedBall 0 R` and `u ∈ H̃^s_ae(Ω)`,
 `C_P(d, s, R) ‖u‖_{L²}² ≤ ∫ (2π‖ξ‖)^{2s} ‖û(ξ)‖²`. -/
 theorem fractional_poincare_inequality (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (hR : 0 < R) {Ω : Set (Rd d)}
-    (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
+    (hΩ_meas : MeasurableSet Ω) (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
     {u : Lp ℂ 2 (volume : Measure (Rd d))} (hu : IsHtilde d s Ω u) :
     fractionalPoincareConst d s R * ‖u‖ ^ 2 ≤
       ∫ ξ : Rd d,
@@ -90,11 +103,12 @@ theorem fractional_poincare_inequality (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
   sorry
 
 /-- **Fractional Dirichlet Problem Well-Posedness (`∀ d ≥ 1`, `∀ 0 < s < 1`):**
-every exterior datum `g ∈ H^s(ℝᵈ)` admits a unique weak solution `u ∈ H^s(ℝᵈ)` to
-`(-Δ)^s u + q u = 0` in `Ω`, `u = g` in `Ωᶜ`, for any bounded accretive `q ∈ L^∞(Ω, ℂ)`. -/
+for any measurable `Ω ⊆ closedBall 0 R`, every exterior datum `g ∈ H^s(ℝᵈ)` admits a unique weak
+solution `u ∈ H^s(ℝᵈ)` to `(-Δ)^s u + q u = 0` in `Ω`, `u = g` a.e. in `Ωᶜ`, for any bounded
+accretive `q ∈ L^∞(Ω, ℂ)`. -/
 theorem fractional_dirichlet_wellposed (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (hR : 0 < R) {Ω : Set (Rd d)}
-    (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
+    (hΩ_meas : MeasurableSet Ω) (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
     {q : Rd d → ℂ} {M_q : ℝ}
     (hq_meas : AEStronglyMeasurable q (volume.restrict Ω))
     (hq_bd : ∀ᵐ x ∂(volume.restrict Ω), ‖q x‖ ≤ M_q) (hM_nn : 0 ≤ M_q)
@@ -105,8 +119,9 @@ theorem fractional_dirichlet_wellposed (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
 
 /-- **Nonlocal Runge Approximation Density (Ghosh–Salo–Uhlmann, *Analysis & PDE* 2020):**
 for any open bounded `Ω ⊆ closedBall 0 R` and any nonempty open exterior set
-`W ⊆ (closedBall 0 R)ᶜ`, weak solutions with compactly supported exterior data `φ ∈ C_c^∞(W)`
-are dense in `L²(Ω)`. -/
+`W ⊆ (closedBall 0 R)ᶜ` lying outside the enclosing ball `closedBall 0 R`, weak solutions with
+smooth compactly supported (Schwartz) exterior data `φ ∈ 𝓢(ℝᵈ, ℂ)` supported in `W` are dense
+in `L²(Ω)`. -/
 theorem nonlocal_runge_approximation_density (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (hR : 0 < R)
     {Ω : Set (Rd d)} (hΩ_open : IsOpen Ω) (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
@@ -125,9 +140,9 @@ theorem nonlocal_runge_approximation_density (d : ℕ) (hd : 1 ≤ d) {s R : ℝ
   sorry
 
 /-- **Global Uniqueness for the Fractional Calderón Problem (Ghosh–Salo–Uhlmann, *Analysis & PDE* 2020):**
-equal exterior Dirichlet-to-Neumann forms on arbitrary nonempty open sets
-`W₁, W₂ ⊆ (closedBall 0 R)ᶜ` uniquely determine a bounded measurable accretive potential `q`
-a.e. on `Ω`, for all `d ≥ 1` and `0 < s < 1`. -/
+equal exterior Dirichlet-to-Neumann forms on nonempty open sets `W₁, W₂ ⊆ (closedBall 0 R)ᶜ`
+lying outside the enclosing ball `closedBall 0 R ⊇ Ω` uniquely determine a bounded measurable
+accretive potential `q` a.e. on `Ω`, for all `d ≥ 1` and `0 < s < 1`. -/
 theorem fractional_calderon_gsu_global_uniqueness (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (hR : 0 < R)
     {Ω : Set (Rd d)} (hΩ_open : IsOpen Ω) (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
@@ -179,12 +194,13 @@ theorem fractional_calderon_gsu_pointwise_uniqueness (d : ℕ) (hd : 1 ≤ d) {s
     ∀ x ∈ Ω, q₁ x = q₂ x := by
   sorry
 
-/-- **Harrach–Lin (2019) Two-Sided Monotonicity Inequalities:** for real nonnegative bounded
-measurable potentials `q₁, q₂` on `Ω` and weak solutions `u₁, u₂` for exterior datum `g ∈ H^s(ℝᵈ)`,
+/-- **Harrach–Lin (2019) Two-Sided Monotonicity Inequalities:** for measurable `Ω ⊆ closedBall 0 R`,
+real nonnegative bounded measurable potentials `q₁, q₂` on `Ω`, and weak solutions `u₁, u₂` for
+exterior datum `g ∈ H^s(ℝᵈ)`,
 `∫_Ω (q₁ - q₂) ‖u₁‖² ≤ Re(B_{q₁}(u₁, g) - B_{q₂}(u₂, g)) ≤ ∫_Ω (q₁ - q₂) ‖u₂‖²`. -/
 theorem fractional_calderon_monotonicity (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (hR : 0 < R) {Ω : Set (Rd d)}
-    (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
+    (hΩ_meas : MeasurableSet Ω) (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
     {q₁ q₂ : Rd d → ℝ} {M₁ M₂ : ℝ}
     (hq₁_meas : AEStronglyMeasurable q₁ (volume.restrict Ω))
     (hq₁_bd : ∀ᵐ x ∂(volume.restrict Ω), |q₁ x| ≤ M₁) (hM₁ : 0 ≤ M₁)
@@ -203,10 +219,12 @@ theorem fractional_calderon_monotonicity (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
       ∫ x in Ω, (q₁ x - q₂ x) * ‖(u₂ : Rd d → ℂ) x‖ ^ 2 := by
   sorry
 
-/-- **Harrach–Lin (2019) Single-Measurement Lipschitz Stability:** any nonzero compactly supported
-exterior source `φ` supported in `closedBall b r ⊆ (closedBall 0 R)ᶜ` yields a strictly positive
-interior energy floor `m = min (∫_Ω ‖u₁‖²) (∫_Ω ‖u₂‖²) > 0` and explicit single-measurement
-Lipschitz stability `|c₁ - c₂| ≤ m⁻¹ ‖B_{c₁}(u₁, φ) - B_{c₂}(u₂, φ)‖`. -/
+/-- **Single-Measurement Constant-Potential Stability (specializing Harrach–Lin 2019 monotonicity):**
+for any nonzero smooth compactly supported (Schwartz) exterior source `φ ∈ 𝓢(ℝᵈ, ℂ)` with
+`tsupport φ ⊆ closedBall b r` strictly separated from the enclosing ball `closedBall 0 R ⊇ Ω` by
+`R + r < ‖b‖`, and any two nonnegative constant potentials `c₁, c₂ ≥ 0`, the pair-dependent
+interior energy floor `m = min (∫_Ω ‖u₁‖²) (∫_Ω ‖u₂‖²)` is strictly positive and satisfies
+`|c₁ - c₂| ≤ m⁻¹ ‖B_{c₁}(u₁, φ) - B_{c₂}(u₂, φ)‖`. -/
 theorem fractional_calderon_single_measurement_stability (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (hR : 0 < R)
     {Ω : Set (Rd d)} (hΩ_open : IsOpen Ω) (hΩ_ne : Ω.Nonempty)

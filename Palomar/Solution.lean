@@ -278,11 +278,12 @@ end Bridge
 /-- **Explicit Fractional Poincaré Inequality (`∀ d ≥ 1`, `∀ 0 < s < 1`).** -/
 theorem fractional_poincare_inequality (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (hR : 0 < R) {Ω : Set (Rd d)}
-    (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
+    (hΩ_meas : MeasurableSet Ω) (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
     {u : Lp ℂ 2 (volume : Measure (Rd d))} (hu : IsHtilde d s Ω u) :
     fractionalPoincareConst d s R * ‖u‖ ^ 2 ≤
       ∫ ξ : Rd d,
         (2 * Real.pi * ‖ξ‖) ^ (2 * s) * ‖(Lp.fourierTransformₗᵢ (Rd d) ℂ u : Rd d → ℂ) ξ‖ ^ 2 := by
+  let _ := hΩ_meas
   obtain ⟨U, rfl⟩ := exists_hsToL2_eq d s hu.1
   have hU : U ∈ FractionalCalderonGSU.Htilde d s Ω := (isHtilde_iff_mem_Htilde d s Ω U).mp hu
   have h := FractionalCalderonGSU.fractional_poincare_on_Htilde d hd hs0 hs1 hR hΩ_sub hU
@@ -299,13 +300,14 @@ theorem fractional_poincare_inequality (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
 /-- **Fractional Dirichlet Problem Well-Posedness (`∀ d ≥ 1`, `∀ 0 < s < 1`).** -/
 theorem fractional_dirichlet_wellposed (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (hR : 0 < R) {Ω : Set (Rd d)}
-    (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
+    (hΩ_meas : MeasurableSet Ω) (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
     {q : Rd d → ℂ} {M_q : ℝ}
     (hq_meas : AEStronglyMeasurable q (volume.restrict Ω))
     (hq_bd : ∀ᵐ x ∂(volume.restrict Ω), ‖q x‖ ≤ M_q) (hM_nn : 0 ≤ M_q)
     (hq_re : ∀ᵐ x ∂(volume.restrict Ω), 0 ≤ (q x).re)
     {g : Lp ℂ 2 (volume : Measure (Rd d))} (hg : IsHs d s g) :
     ∃! u : Lp ℂ 2 (volume : Measure (Rd d)), IsWeakFracSol d s Ω q g u := by
+  let _ := hΩ_meas
   obtain ⟨G, rfl⟩ := exists_hsToL2_eq d s hg
   refine ⟨FractionalCalderonGSU.hsToL2 d s
       (FractionalCalderonGSU.poissonSol d hd hs0 hs1 hR hΩ_sub hq_meas hq_bd hM_nn hq_re G),
@@ -483,7 +485,7 @@ theorem fractional_calderon_gsu_pointwise_uniqueness (d : ℕ) (hd : 1 ≤ d) {s
 /-- **Harrach–Lin (2019) Two-Sided Monotonicity Inequalities.** -/
 theorem fractional_calderon_monotonicity (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (hR : 0 < R) {Ω : Set (Rd d)}
-    (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
+    (hΩ_meas : MeasurableSet Ω) (hΩ_sub : Ω ⊆ closedBall (0 : Rd d) R)
     {q₁ q₂ : Rd d → ℝ} {M₁ M₂ : ℝ}
     (hq₁_meas : AEStronglyMeasurable q₁ (volume.restrict Ω))
     (hq₁_bd : ∀ᵐ x ∂(volume.restrict Ω), |q₁ x| ≤ M₁) (hM₁ : 0 ≤ M₁)
@@ -500,6 +502,7 @@ theorem fractional_calderon_monotonicity (d : ℕ) (hd : 1 ≤ d) {s R : ℝ}
     (fracSesqForm d s Ω (fun x => (q₁ x : ℂ)) u₁ g -
       fracSesqForm d s Ω (fun x => (q₂ x : ℂ)) u₂ g).re ≤
       ∫ x in Ω, (q₁ x - q₂ x) * ‖(u₂ : Rd d → ℂ) x‖ ^ 2 := by
+  let _ := hΩ_meas
   obtain ⟨G, rfl⟩ := exists_hsToL2_eq d s hg
   have h1m : AEStronglyMeasurable (fun x => (q₁ x : ℂ)) (volume.restrict Ω) :=
     Complex.ofRealCLM.continuous.comp_aestronglyMeasurable hq₁_meas

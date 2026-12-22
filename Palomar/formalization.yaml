@@ -4,16 +4,22 @@ project:
   name: Fractional Calderon Problem (Ghosh-Salo-Uhlmann 2020 and Harrach-Lin 2019)
   description: 'Standalone Mathlib-only Lean 4 (v4.36.0) end-to-end formalization of the
     Ghosh-Salo-Uhlmann (Analysis & PDE 2020) Fractional Calderon Problem and Harrach-Lin (SIAM
-    J. Math. Anal. 2019) monotonicity and single-measurement Lipschitz stability for the nonlocal
-    Schrodinger equation (-Delta)^s u + q u = 0 in Omega subset R^d across ALL dimensions d >= 1
-    and ALL fractional exponents 0 < s < 1 (including the half-Laplacian s = 1/2), with zero
-    sorry and zero black-box PDE assumptions. Proves exact Balakrishnan heat-semigroup and
-    Gagliardo seminorm equivalence, explicit fractional Poincare inequality, unique weak Lax-Milgram
-    well-posedness, the nonlocal Alessandrini identity, nonlocal unique continuation from exterior
-    sets via heat-semigroup / analyticity propagation, nonlocal Runge approximation density in
-    L^2(Omega), global L^infinity and pointwise uniqueness from arbitrary nonempty open exterior
-    measurement sets W_1, W_2, two-sided Harrach-Lin monotonicity inequalities, and explicit
-    single-measurement Lipschitz stability.'
+    J. Math. Anal. 2019) two-sided monotonicity inequalities (together with their specialization
+    to constant-potential single-measurement stability) for the nonlocal Schrodinger equation
+    (-Delta)^s u + q u = 0 in Omega subset R^d across ALL dimensions d >= 1 and ALL fractional
+    exponents 0 < s < 1 (including the half-Laplacian s = 1/2), with zero sorry and zero
+    black-box PDE assumptions. The variational test space H~^s_ae(Omega) is defined by
+    almost-everywhere vanishing on Omega^c (matching the H^s closure of C_c^infty(Omega) on
+    bounded Lipschitz or smooth open domains Omega). Proves exact Balakrishnan heat-semigroup
+    and Gagliardo seminorm equivalence, explicit fractional Poincare inequality and unique
+    Lax-Milgram well-posedness for measurable Omega subset closedBall 0 R, nonlocal unique
+    continuation and nonlocal Runge approximation density in L^2(Omega) from nonempty open
+    exterior sets W subset (closedBall 0 R)^c outside the enclosing ball, global L^infinity and
+    pointwise uniqueness from exterior DtN forms on W_1, W_2 subset (closedBall 0 R)^c, two-sided
+    Harrach-Lin monotonicity inequalities on measurable Omega subset closedBall 0 R, and a
+    pair-dependent single-measurement stability estimate for nonnegative constant potentials
+    c_1, c_2 >= 0 using any nonzero smooth compactly supported (Schwartz) exterior source
+    supported in a closed ball B(b, r) with R + r < ||b||.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -37,12 +43,23 @@ sources:
   location: Analysis & PDE 13 (2020), no. 2, 455-475, doi:10.2140/apde.2020.13.455
   relationship: formalizes
   author_endorsement: n/a
-  note: Formalizes the full end-to-end fractional Poincare inequality, well-posedness, nonlocal
-    Alessandrini identity, nonlocal Runge approximation density, and global uniqueness of bounded
-    measurable accretive potentials q (Re q >= 0 a.e.) from exterior Dirichlet-to-Neumann forms
-    on arbitrary nonempty open exterior sets W_1, W_2 for all d >= 1 and 0 < s < 1. Note that
-    accretivity Re q >= 0 is assumed directly (ensuring 0 is not a Dirichlet eigenvalue) rather
-    than treating general sign-changing potentials with the abstract spectral exclusion hypothesis.
+  note: 'Formalizes the fractional Poincare inequality, Lax-Milgram well-posedness, nonlocal
+    Alessandrini identity, nonlocal Runge approximation density, and global L^infinity and
+    pointwise uniqueness of bounded measurable accretive potentials q (Re q >= 0 a.e. on Omega)
+    for all d >= 1 and 0 < s < 1. Scope differences relative to the paper: (1) Test space: Lean
+    defines H~^s_ae(Omega) = {u in H^s(R^d) : u = 0 a.e. on Omega^c}, whereas Ghosh-Salo-Uhlmann
+    define H~^s(Omega) as the H^s(R^d) closure of C_c^infty(Omega). On irregular domains such as
+    a ball minus a measure-zero interior hypersurface slit, when s > 1/2 a smooth function with
+    nonzero trace on the slit belongs to H~^s_ae(Omega) but not to the closure of C_c^infty(Omega).
+    For bounded Lipschitz (or smooth) open domains Omega, C_c^infty(Omega) is dense in
+    H~^s_ae(Omega), so the two test spaces coincide identically and all cited weak-problem,
+    Runge density, and uniqueness claims (for accretive potentials) are recovered verbatim.
+    (2) Exterior measurement geometry: Runge density and uniqueness require W, W_1, W_2 to be
+    nonempty open subsets of (closedBall 0 R)^c where Omega subset closedBall 0 R, excluding
+    measurement sites inside bounded exterior cavities of Omega within closedBall 0 R.
+    (3) Spectral assumption: accretivity Re q >= 0 is assumed directly (guaranteeing coercivity
+    and excluding 0 as a Dirichlet eigenvalue) rather than treating sign-changing potentials
+    under the abstract zero-eigenvalue exclusion hypothesis.'
 - title: Monotonicity-based inversion of the fractional Schrodinger equation I. Positive potentials
   authors:
   - Bastian Harrach
@@ -51,16 +68,29 @@ sources:
   location: SIAM Journal on Mathematical Analysis 51 (2019), no. 4, 3092-3111, doi:10.1137/18M1166298
   relationship: formalizes
   author_endorsement: n/a
-  note: Formalizes the two-sided monotonicity inequalities for real nonnegative bounded measurable
-    potentials and explicit single-measurement Lipschitz stability for constant potentials c >= 0
-    from any nonzero compactly supported exterior source.
+  note: 'Formalizes the two-sided monotonicity inequalities (fractional_calderon_monotonicity)
+    for real nonnegative bounded measurable potentials on measurable Omega subset closedBall 0 R,
+    using the a.e.-vanishing test space H~^s_ae(Omega) (which coincides with the H^s closure of
+    C_c^infty(Omega) on bounded Lipschitz open domains Omega, recovering the paper''s weak
+    monotonicity formulation). In addition, fractional_calderon_single_measurement_stability is
+    a direct specialization of those monotonicity inequalities to two nonnegative constant
+    potentials c_1, c_2 >= 0 rather than Harrach-Lin''s finite-measurement stability theorem for
+    bounded finite-dimensional classes of positive potentials: it uses the pair-dependent
+    interior solution energy floor m = min(int_Omega ||u_1||^2, int_Omega ||u_2||^2) > 0 and
+    requires a nonzero smooth compactly supported (Schwartz) exterior source phi in S(R^d, C)
+    with tsupport(phi) subset closedBall b r strictly separated from the enclosing ball
+    closedBall 0 R supset Omega by R + r < ||b||.'
 completeness:
   scope: complete
-  note: All 7 selected challenge theorems in Palomar/Challenge.lean and all 75 theorems in
+  note: 'All 7 selected challenge theorems in Palomar/Challenge.lean and all 75 theorems in
     FractionalCalderonGSU/FractionalCalderonGSU.lean verify with zero sorry and strictly standard
     Lean axioms (propext, Classical.choice, Quot.sound), with zero black-box PDE hypotheses.
-    Potentials are assumed bounded measurable with Re q >= 0 a.e. on Omega (ensuring coercivity
-    of the sesquilinear form without an abstract zero-eigenvalue hypothesis).
+    Well-posedness, Poincare, and monotonicity explicitly require MeasurableSet Omega with
+    Omega subset closedBall 0 R (avoiding any measurable-hull ambiguity on nonmeasurable sets),
+    and the remaining four theorems require IsOpen Omega. The test space H~^s_ae(Omega) is
+    defined by a.e. vanishing on Omega^c, recovering the classical closure-of-C_c^infty(Omega)
+    formulation on bounded Lipschitz open domains. Potentials are assumed bounded measurable with
+    Re q >= 0 a.e. on Omega.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -78,15 +108,24 @@ automation:
       hardware: cloud Linux VM
     prompting_notes: Formalized exact Balakrishnan heat-semigroup and Gagliardo seminorm
       equivalence, fractional Poincare coercivity, Lax-Milgram well-posedness, nonlocal unique
-      continuation, nonlocal Runge density, GSU global uniqueness, and Harrach-Lin monotonicity
-      and single-measurement stability.
+      continuation, nonlocal Runge density, GSU global uniqueness, Harrach-Lin two-sided
+      monotonicity, and single-measurement constant-potential stability for smooth compactly
+      supported Schwartz exterior sources.
   spend_usd: subscription-based
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is
     checked by the Lean 4 kernel using strictly standard axioms.
 fidelity:
-  divergences: None between Palomar.Challenge and Palomar.Solution. Palomar.Challenge states all
-    7 theorems directly in the standard variational formulation on spatial L^2(R^d) via Mathlib's
-    unitary Plancherel transform Lp.fourierTransform_li.
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Relative to Ghosh-Salo-Uhlmann
+    (2020) and Harrach-Lin (2019): (1) IsHtilde uses the a.e.-vanishing space H~^s_ae(Omega) =
+    {u in H^s(R^d) : u = 0 a.e. on Omega^c} rather than the H^s closure of C_c^infty(Omega);
+    these coincide on bounded Lipschitz (or smooth) open domains Omega, whereas they can differ
+    when s > 1/2 on irregular slit domains; (2) exterior sets W, W_1, W_2 in Runge density and
+    uniqueness are required to lie in (closedBall 0 R)^c outside an enclosing ball of Omega, and
+    the single-measurement stability source phi is a smooth compactly supported Schwartz function
+    supported in closedBall b r with R + r < ||b||; (3) single-measurement stability specializes
+    Harrach-Lin''s two-sided monotonicity inequalities to two nonnegative constant potentials
+    c_1, c_2 >= 0 with pair-dependent floor m = min(int_Omega ||u_1||^2, int_Omega ||u_2||^2);
+    (4) MeasurableSet Omega (or IsOpen Omega) is required in all theorems.'
 review:
   status: self-assessed
   reviewers:
@@ -96,40 +135,40 @@ review:
 alignment:
   namespace: FractionalCalderonGSUChallenge
   statements:
-  - source: Explicit fractional Poincare inequality on Htilde^s(Omega) for all d >= 1, 0 < s < 1
+  - source: Explicit fractional Poincare inequality on H~^s_ae(Omega) for measurable Omega subset closedBall 0 R, all d >= 1, 0 < s < 1
     lean: FractionalCalderonGSUChallenge.fractional_poincare_inequality
     module: Palomar.Solution
     status: proved
     note: Bridges variational spatial L^2 formulation to FractionalCalderonGSU.fractional_poincare_on_Htilde.
-  - source: Unique Lax-Milgram weak well-posedness of (-Delta)^s u + q u = 0 in Omega
+  - source: Unique Lax-Milgram weak well-posedness of (-Delta)^s u + q u = 0 in measurable Omega subset closedBall 0 R
     lean: FractionalCalderonGSUChallenge.fractional_dirichlet_wellposed
     module: Palomar.Solution
     status: proved
-    note: Bridges to FractionalCalderonGSU.fractional_dirichlet_wellposed and poissonSol_unique.
-  - source: Ghosh-Salo-Uhlmann (2020) nonlocal Runge approximation density in L^2(Omega)
+    note: Bridges to FractionalCalderonGSU.fractional_dirichlet_wellposed and poissonSol_unique; recovers GSU weak problem on bounded Lipschitz open domains.
+  - source: Ghosh-Salo-Uhlmann (2020) nonlocal Runge approximation density in L^2(Omega) from open W subset (closedBall 0 R)^c
     lean: FractionalCalderonGSUChallenge.nonlocal_runge_approximation_density
     module: Palomar.Solution
     status: proved
-    note: Bridges to FractionalCalderonGSU.nonlocal_runge_approximation_density via linearity of the Poisson map.
-  - source: Ghosh-Salo-Uhlmann (2020) global L^infinity uniqueness from partial exterior DtN forms
+    note: Bridges to FractionalCalderonGSU.nonlocal_runge_approximation_density via linearity of the Poisson map using smooth compactly supported Schwartz exterior data.
+  - source: Ghosh-Salo-Uhlmann (2020) global L^infinity uniqueness from exterior DtN forms on open W_1, W_2 subset (closedBall 0 R)^c
     lean: FractionalCalderonGSUChallenge.fractional_calderon_gsu_global_uniqueness
     module: Palomar.Solution
     status: proved
-    note: Bridges to FractionalCalderonGSU.fractional_calderon_gsu_global_uniqueness.
-  - source: Pointwise global uniqueness for continuous potentials q_1, q_2 on open Omega
+    note: Bridges to FractionalCalderonGSU.fractional_calderon_gsu_global_uniqueness; coincides with GSU formulation on bounded Lipschitz open domains.
+  - source: Pointwise global uniqueness for continuous potentials q_1, q_2 on open Omega subset closedBall 0 R
     lean: FractionalCalderonGSUChallenge.fractional_calderon_gsu_pointwise_uniqueness
     module: Palomar.Solution
     status: proved
     note: Bridges to FractionalCalderonGSU.fractional_calderon_gsu_pointwise_uniqueness.
-  - source: Harrach-Lin (2019) two-sided monotonicity inequalities for real nonnegative potentials
+  - source: Harrach-Lin (2019) two-sided monotonicity inequalities for real nonnegative potentials on measurable Omega subset closedBall 0 R
     lean: FractionalCalderonGSUChallenge.fractional_calderon_monotonicity
     module: Palomar.Solution
     status: proved
-    note: Bridges to FractionalCalderonGSU.fractional_calderon_monotonicity.
-  - source: Harrach-Lin (2019) explicit single-measurement Lipschitz stability
+    note: Bridges to FractionalCalderonGSU.fractional_calderon_monotonicity; recovers Harrach-Lin monotonicity on bounded Lipschitz open domains.
+  - source: Constant-potential single-measurement stability (specialization of Harrach-Lin 2019 monotonicity) for nonzero smooth compactly supported Schwartz exterior source in closedBall b r (R + r < ||b||)
     lean: FractionalCalderonGSUChallenge.fractional_calderon_single_measurement_stability
     module: Palomar.Solution
     status: proved
-    note: Bridges to FractionalCalderonGSU.fractional_calderon_single_measurement_stability.
+    note: Specializes Harrach-Lin monotonicity inequalities to two nonnegative constant potentials c_1, c_2 >= 0 with pair-dependent floor m = min(int_Omega ||u_1||^2, int_Omega ||u_2||^2) > 0.
 acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0).
 related_formalizations: []
